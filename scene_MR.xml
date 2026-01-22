@@ -1,0 +1,86 @@
+<mujoco model="barkour MR scene">
+  <option timestep="0.001" cone="elliptic" integrator="implicitfast"/>
+
+  <include file="barkour_vb.xml"/>
+
+  <statistic center="0 0 0.1" extent="0.8"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="1080"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <hfield name="hfield" file="field_MR.png" size="4 2 .05 0.1"/> <!-- Текстурка поля -->
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <camera name="default" pos="0.846 -1.465 0.916" xyaxes="0.866 0.500 0.000 -0.171 0.296 0.940"/>
+
+    <geom name="floor" size="0 0 0.05" pos="0 0 -0.1" type="plane" material="groundplane"/> <!-- z - опускаем пол-->
+
+
+    <body name="Obstacle1" pos="1.5 -3 0">
+      <geom name="Ground" type="hfield" conaffinity="1" hfield="hfield" pos="3 3 -0.1" rgba="0.128 0.113 0.0063 1"/>
+    </body>
+
+    <body name="Obstacle2" pos="1.5 -3 -0.07"> <!-- z для высоты пола -0.1 равен -0.07, дальше при опускании пола, вычитать отсюда разницу
+     между -0.1 и новым значением высоты пола-->
+      <body>
+        <geom name="box1" type="box" pos="0 0 0" size="0.2 0.8 0.03" rgba="0.89 0.14 0.16 0.5" euler="0 0 0"/>
+      </body>
+
+      <body>
+        <geom name="box2" type="box" pos="0.4 0 0.03" size="0.2 0.8 0.06" rgba="0.89 0.14 0.16 0.5" euler="0 0 0"/>
+      </body>
+
+      <body>
+        <geom name="box3" type="box" pos="0.8 0 0.06" size="0.2 0.8 0.09" rgba="0.89 0.14 0.16 0.5" euler="0 0 0"/>
+      </body>
+
+      <body>
+        <geom name="box4" type="box" pos="1.2 0 0.09" size="0.2 0.8 0.12" rgba="0.89 0.14 0.16 0.5" euler="0 0 0"/>
+      </body>
+
+      <body>
+        <geom name="box5" type="box" pos="1.6 0 0.12" size="0.2 0.8 0.15" rgba="0.89 0.14 0.16 0.5" euler="0 0 0"/>
+      </body>
+
+      <body>
+        <geom name="box6" type="box" pos="2.0 0 0.15" size="0.2 0.8 0.18" rgba="0.89 0.14 0.16 0.5" euler="0 0 0"/>
+      </body>
+
+      <body>
+        <geom name="box7" type="box" pos="4.4 0 0.18" size="2.2 0.8 0.21" rgba="0.89 0.14 0.16 0.5" euler="0 0 0"/>
+      </body>
+
+      <body>
+       <geom name="wall" type="box" pos="4.4 -1.4 0.13" euler="0.35 0 0" size="2.2 0.7 0.03" rgba="0.89 0.14 0.16 0.5"/>
+      </body>
+    </body>
+
+
+
+
+  </worldbody>
+
+  <keyframe>
+    <key name="home"
+      qpos="0 0 0.28
+            1 0 0 0
+            0.0 0.5 1.0
+            0.0 0.5 1.0
+            0.0 0.5 1.0
+            0.0 0.5 1.0"
+      ctrl="0.0 0.5 1.0
+            0.0 0.5 1.0
+            0.0 0.5 1.0
+            0.0 0.5 1.0"/>
+  </keyframe>
+</mujoco>

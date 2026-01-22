@@ -1,0 +1,62 @@
+<mujoco model="barkour vB obstacle course">
+  <option timestep="0.001" cone="elliptic" integrator="implicitfast"/>
+
+  <include file="barkour_vb.xml"/>
+
+  <statistic center="0 0 0.1" extent="2.0"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="1080"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="obstacle" rgba="0.8 0.4 0.1 1"/>
+    <material name="ramp" rgba="0.4 0.6 0.8 1"/>
+    <material name="barrier" rgba="0.6 0.2 0.2 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <camera name="default" pos="2 -3 1.5" xyaxes="0.866 0.500 0.000 -0.171 0.296 0.940"/>
+    <geom name="floor" size="20 2 0.05" type="plane" pos="8 0 0" material="groundplane"/>
+<!--    <geom name="approach1" type="box" size="0.5 2 0.05" pos="2.5 0 0.05" material="groundplane"/>-->
+
+    <geom name="ramp_up" type="box" size="0.8 2 0.05" pos="4 0 0.2" euler="0 -60 0" material="ramp"/>
+    <geom name="ramp_up_1" type="box" size="0.8 2 0.05" pos="5.55 0 0.45" euler="0 0 0" material="ramp"/>
+    <geom name="ramp_up_2" type="box" size="0.8 2 0.05" pos="7.1 0 0.2" euler="0 60 0" material="ramp"/>
+
+    <geom name="approach2" type="box" size="0.5 2 0.05" pos="7.7 0 0.05" material="groundplane"/>
+
+    <geom name="tunnel_wall_left" type="box" size="0.5 0.1 0.2" pos="9 -1.5 0.25" material="obstacle"/>
+    <geom name="tunnel_wall_right" type="box" size="0.5 0.1 0.2" pos="9 1.5 0.25" material="obstacle"/>
+    <geom name="tunnel_top" type="box" size="0.5 2 0.05" pos="9 0 0.55" material="obstacle"/>
+
+    <geom name="exit_tunnel" type="box" size="0.5 2 0.05" pos="10.5 0 0.05" material="groundplane"/>
+    <geom name="approach3" type="box" size="0.5 2 0.05" pos="12 0 0.05" material="groundplane"/>
+
+    <geom name="barrier1" type="box" size="0.3 0.8 0.15" pos="13.5 -0.8 0.15" material="barrier"/>
+    <geom name="barrier2" type="box" size="0.3 0.8 0.15" pos="15 0.8 0.15" material="barrier"/>
+    <geom name="barrier3" type="box" size="0.3 0.5 0.08" pos="16.5 -0.6 0.12" material="barrier"/>
+    <geom name="exit_platform" type="box" size="2 2 0.05" pos="19 0 0.05" material="groundplane"/>
+
+  </worldbody>
+  <keyframe>
+    <key name="home"
+      qpos="0 0 0.28
+            1 0 0 0
+            0.0 0.5 1.0
+            0.0 0.5 1.0
+            0.0 0.5 1.0
+            0.0 0.5 1.0"
+      ctrl="0.0 0.5 1.0
+            0.0 0.5 1.0
+            0.0 0.5 1.0
+            0.0 0.5 1.0"/>
+  </keyframe>
+</mujoco>
